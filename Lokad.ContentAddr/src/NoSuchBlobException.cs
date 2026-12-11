@@ -8,8 +8,8 @@ public sealed class NoSuchBlobException : Exception
     public Hash Hash { get; }
 
     public NoSuchBlobException(string realm, Hash hash, string location = null) : 
-        base($"Blob {hash} not found in realm '{realm}'."   
-             + location == null ? "\nAt: " + location : "")
+        base($"Blob {hash} not found in realm '{realm}'."
+             + (location != null ? "\nAt: " + location : ""))
     {
         Hash = hash;
     }
